@@ -7,6 +7,7 @@ let button1, button2, button3, button4;
 let buttonOn2 = false;
 let buttonOn3 = false;
 let buttonOn4 = false;
+//let clickSound;
 let first = false;
 
 let circleColor = false;
@@ -34,6 +35,10 @@ let currentMusic = 0;
 let Envelope1;
 let Envelope2;
 let Envelope3;
+let openEnvelope1 = false;
+let openEnvelope2 = false;
+let openEnvelope3 = false;
+
 let enveMusic;
 let enveMusicOn = false;
 let paperOpen1 = false;
@@ -112,6 +117,10 @@ async function setup() {
     });
   }
 
+  //上传click声音
+  //clickSound = await loadSound("audios/click.wav");
+  //clickSound.setVolume(0.2);
+
   //上传音乐-信件
   enveMusic = await loadSound("audios/music.mp3");
 
@@ -155,12 +164,18 @@ function draw() {
   button4.display();
 
   //画信封
+  if (openEnvelope1 == true){
   Envelope1.move();
   Envelope1.display();
+}
+  if(openEnvelope2 == true){
   Envelope2.move();
   Envelope2.display();
+}
+  if(openEnvelope3 == true){
   Envelope3.move();
   Envelope3.display();
+}
 
   //画打印机
   Printer.move();
@@ -276,6 +291,7 @@ class Button {
 
       if (mouseIsPressed && circleColor == false) {
         circleColor = true; //开关布尔值
+        //clickSound.play();
         //原本是红色
         if (this.buttonR === 200 && this.buttonG === 40 && this.buttonB === 0) {
           this.buttonR = 40;
@@ -345,6 +361,8 @@ class rectButton {
       );
       if (mouseIsPressed && buttonOn2 == false && teleOn == true) {
         buttonOn2 = true;
+        //clickSound.play();
+        openEnvelope1 = true;
         paperOpen1 = true;
 
         currentChannel = 1; //button1布尔值
@@ -384,6 +402,8 @@ class rectButton {
       );
       if (mouseIsPressed == true && buttonOn3 == false && teleOn == true) {
         buttonOn3 = true;
+        //clickSound.play();
+        openEnvelope2 = true;
         paperOpen2 = true;
 
         currentChannel = 2;
@@ -416,6 +436,8 @@ class rectButton {
       );
       if (mouseIsPressed == true && buttonOn4 == false && teleOn == true && currentChannel == 2) {
         buttonOn4 = true;
+        //clickSound.play();
+        openEnvelope3 = true;
         paperOpen3 = true;
         //打印机打印
         printing = true;
@@ -613,8 +635,8 @@ class envelope1 {
       0,0
     );
     if (distEnvelope <= 120 && paperOpen1 == true) {
-      let paperWidth = 260; 
-      let paperHeight = 340;
+      let paperWidth = 280; 
+      let paperHeight = 360;
       let paperX = this.envelopeX + this.envelopeWidth / 2 - paperWidth / 2;
       let paperY = this.envelopeY + this.envelopeHeight / 2 - paperHeight / 2;
       noStroke();
@@ -628,7 +650,7 @@ class envelope1 {
       );
       noStroke();
       fill(80);
-      textSize(10);
+      textSize(12);
       textAlign(LEFT, TOP);
       text(
         `Imagine yourself lying by the sea, where the waves meet the shore, or resting in a field beneath an endless sky.
@@ -644,8 +666,8 @@ class envelope1 {
       Before the wind carries them away. 🍃`,
         paperX + 20,
         paperY + 20,
-        220,
-        300 
+        240,
+        320 
       );
     } else{
     fill(255);
@@ -672,7 +694,7 @@ class envelope1 {
     );
 
     fill(180)
-    text( "If you're watching the first channel, please open this.",
+    text( "This is the first letter. Drag it to the center.",
       this.envelopeX + 10,
       this.envelopeY + 60,
       this.envelopeWidth - 10,
@@ -704,12 +726,7 @@ class envelope2 {
   move() {
     let mouseDragX = mouseX - width / 2;
     let mouseDragY = mouseY - height / 2;
-    let distDrag = dist(
-      mouseDragX,
-      mouseDragY,
-      this.envelopeX + this.envelopeWidth / 2,
-      this.envelopeY + this.envelopeHeight / 2
-    );
+
     if (mouseDragX >= this.envelopeX && mouseDragX <= this.envelopeX + this.envelopeWidth && mouseDragY >= this.envelopeY && mouseDragY <= this.envelopeY + this.envelopeHeight && mouseIsPressed == true && this.drag == false) {
       this.drag = true;
       this.dragX = mouseDragX - this.envelopeX;
@@ -735,8 +752,8 @@ class envelope2 {
       0,0
     );
     if (distEnvelope <= 120 && paperOpen2 == true) {
-      let paperWidth = 260;
-      let paperHeight = 340;
+      let paperWidth = 280;
+      let paperHeight = 360;
       let paperX = this.envelopeX + this.envelopeWidth / 2 - paperWidth / 2;
       let paperY = this.envelopeY + this.envelopeHeight / 2 - paperHeight / 2;
       noStroke();
@@ -750,7 +767,7 @@ class envelope2 {
       );
       noStroke();
       fill(80);
-      textSize(10);
+      textSize(12);
       textAlign(LEFT, TOP);
       text(
         `Welcome to the Animal Channel. ❤️
@@ -770,8 +787,8 @@ class envelope2 {
         Remember me.🎶`,
         paperX + 20,
         paperY + 20,
-        220,
-        300 
+        240,
+        320 
       );
     } else{
     fill(255);
@@ -798,7 +815,7 @@ class envelope2 {
     );
 
     fill(180)
-    text( "If you're watching the second channel, please open this.",
+    text( "This is the second letter. Drag it to the center.",
       this.envelopeX + 10,
       this.envelopeY + 60,
       this.envelopeWidth - 10,
@@ -828,12 +845,7 @@ class envelope3 {
   move() {
     let mouseDragX = mouseX - width / 2;
     let mouseDragY = mouseY - height / 2;
-    let distDrag = dist(
-      mouseDragX,
-      mouseDragY,
-      this.envelopeX + this.envelopeWidth / 2,
-      this.envelopeY + this.envelopeHeight / 2
-    );
+
     if (mouseDragX >= this.envelopeX && mouseDragX <= this.envelopeX + this.envelopeWidth && mouseDragY >= this.envelopeY && mouseDragY <= this.envelopeY + this.envelopeHeight && mouseIsPressed == true && this.drag == false) {
       this.drag = true;
       this.dragX = mouseDragX - this.envelopeX;
@@ -859,8 +871,8 @@ class envelope3 {
       0,0
     );
     if (distEnvelope <= 120 && paperOpen3 == true) {
-      let paperWidth = 300;
-      let paperHeight = 380;
+      let paperWidth = 320;
+      let paperHeight = 400;
       let paperX = this.envelopeX + this.envelopeWidth / 2 - paperWidth / 2;
       let paperY = this.envelopeY + this.envelopeHeight / 2 - paperHeight / 2;
       noStroke();
@@ -874,7 +886,7 @@ class envelope3 {
       );
       noStroke();
       fill(80);
-      textSize(10);
+      textSize(11);
       textAlign(LEFT, TOP);
       text(
         `Hi!
@@ -890,8 +902,8 @@ class envelope3 {
         Camille`,
         paperX + 15,
         paperY + 15,
-        240,
-        360 
+        280,
+        380 
       );
       enveMusicOn = true;
     } else{
@@ -919,7 +931,7 @@ class envelope3 {
     );
 
     fill(180)
-    text( "If you've finished all of them, please open this.",
+    text( "This is the last letter. Drag it to the center.",
       this.envelopeX + 10,
       this.envelopeY + 60,
       this.envelopeWidth - 10,
@@ -961,9 +973,9 @@ class printer{
     //打印机按钮
     this.printStartX = this.printX + 250;
     this.printStartY = this.printY + 160;
-    this.printStartR = 200;
-    this.printStartG = 40;
-    this.printStartB = 0;
+    this.printStartR = 250;
+    this.printStartG = 230;
+    this.printStartB = 90;
     this.printStartT = 180;
     //照片比例
     this.originalWidth = Print[printIndex].width;
@@ -1000,7 +1012,7 @@ class printer{
       p.drag = false;
     }
     if(mouseDragX >= p.x && mouseDragX <= p.x + p.width && mouseDragY >= p.y && mouseDragY <= p.y + p.height){
-      p.Blur -= 0.06;
+      p.Blur -= 0.08;
       if(p.Blur <= 0){
       p.time = 0;
       p.Blur = 0;
@@ -1020,18 +1032,26 @@ class printer{
     noStroke();
     fill(this.printStartR, this.printStartG, this.printStartB, this.printStartT);
     circle(this.printStartX, this.printStartY, 15);
+    //照片比例
+    let originalWidth = Print[printIndex].width;
+    let originalHeight = Print[printIndex].height;
+    let maxPhotoWidth = this.printExitWidth;
+    let scale = maxPhotoWidth / originalWidth;
+    let photoWidth = originalWidth * scale;
+    let photoHeight = originalHeight * scale;
+    let photoX = this.printExitX + (this.printExitWidth - photoWidth) / 2;
     //打印
     if(printing == true){
       printMove += 1.5;
-      if(printMove >= this.photoHeight){
-        printMove = this.photoHeight;
+      if(printMove >= photoHeight){
+        printMove = photoHeight;
         printing = false;
         
         printPhotos.push({
-          x: this.photoX,
+          x: photoX,
           y: this.printExitY - printMove,
-          width: this.photoWidth,
-          height: this.photoHeight,
+          width: photoWidth,
+          height: photoHeight,
           index: printIndex,
           drag: false,
           dragX: 0,
@@ -1046,19 +1066,19 @@ class printer{
       drawingContext.save();
       drawingContext.beginPath();
       drawingContext.roundRect(
-        this.photoX,
+        photoX,
         this.printExitY - printMove,
-        this.photoWidth,
+        photoWidth,
         printMove,
       );
       drawingContext.clip();
       if (Print.length > 0) {
         image(
           Print[printIndex],
-          this.photoX,
+          photoX,
           this.printExitY - printMove,
-          this.photoWidth,
-          this.photoHeight
+          photoWidth,
+          photoHeight
         );
       }
       drawingContext.restore();
@@ -1091,9 +1111,9 @@ class printer{
       this.printStartG = 200;
       this.printStartB = 40;
     } else{
-      this.printStartR = 200;
-      this.printStartG = 40;
-      this.printStartB = 0;
+      this.printStartR = 250;
+      this.printStartG = 230;
+      this.printStartB = 90;
     }
     pop();
   }
